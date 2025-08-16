@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AnimeVerse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="nav">
+    <div class="brand">🎭 <span>AnimeVerse</span></div>
+    <nav>
+      <a href="#spotlight">Spotlight</a>
+      <a href="#trending">Trending</a>
+      <a href="#categories">Categories</a>
+      <a href="#genres">Genres</a>
+    </nav>
+  </header>
+
+  <!-- Hero + Search -->
+  <section class="hero">
+    <h1>Your Anime Info Dashboard</h1>
+    <p>Discover trending shows, browse by genres, or search any title.</p>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="Search anime… (e.g., Naruto, One Piece)" aria-label="Search anime"/>
+      <button id="searchBtn" aria-label="Search">Search</button>
+    </div>
+  </section>
+
+  <!-- Spotlight -->
+  <section id="spotlight" class="section">
+    <div class="section-head">
+      <h2>🌟 Anime Spotlight</h2>
+      <button class="ghost" id="refreshSpotlightBtn" aria-label="Refresh spotlight">Refresh</button>
+    </div>
+    <div id="spotlightContent" class="spotlight-card"></div>
+  </section>
+
+  <!-- Trending -->
+  <section id="trending" class="section">
+    <div class="section-head">
+      <h2>🔥 Trending Anime</h2>
+    </div>
+    <div id="trendingList" class="grid"></div>
+    <div class="load-more-wrap">
+      <button id="trendingMore" class="load-more">Load More</button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="section">
+    <div class="section-head">
+      <h2>📂 Categories</h2>
+      <div class="pill-group" id="categoryPills">
+        <button data-filter="airing" class="pill active">Currently Airing</button>
+        <button data-filter="upcoming" class="pill">Upcoming</button>
+        <button data-filter="bypopularity" class="pill">Most Popular</button>
+      </div>
+    </div>
+    <div id="categoryList" class="grid"></div>
+    <div class="load-more-wrap">
+      <button id="categoryMore" class="load-more">Load More</button>
+    </div>
+  </section>
+
+  <!-- Genres -->
+  <section id="genres" class="section">
+    <div class="section-head">
+      <h2>🎭 Explore by Genre</h2>
+      <div class="pill-group" id="genrePills">
+        <button data-id="1" class="pill active">Action</button>
+        <button data-id="4" class="pill">Comedy</button>
+        <button data-id="8" class="pill">Drama</button>
+        <button data-id="10" class="pill">Fantasy</button>
+        <button data-id="22" class="pill">Romance</button>
+      </div>
+    </div>
+    <div id="genreList" class="grid"></div>
+    <div class="load-more-wrap">
+      <button id="genreMore" class="load-more">Load More</button>
+    </div>
+  </section>
+
+  <!-- Search Results -->
+  <section id="results" class="section" style="display:none;">
+    <div class="section-head">
+      <h2>🔍 Search Results</h2>
+    </div>
+    <div id="resultsList" class="grid"></div>
+    <div class="load-more-wrap">
+      <button id="resultsMore" class="load-more">Load More</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>| Powered by Jikan API |</p>
+  </footer>
+
+  <!-- Spinner -->
+  <div id="loadingSpinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <!-- Details Modal -->
+  <div id="animeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button id="closeModal" class="close" aria-label="Close">✕</button>
+      <div id="modalDetails"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
