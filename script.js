@@ -1,4 +1,4 @@
-const API = "https://api.jikan.moe/v4";
+const API = "https://api.tenrai.org/v1";
 
 // State for pagination & selections
 const state = {
@@ -41,7 +41,7 @@ async function fetchData(url) {
 
 // Utilities
 function placeholder(imgUrl) {
-  return imgUrl || "https://via.placeholder.com/300x420?text=No+Image";
+  return imgUrl || "https://placehold.co/300x420?text=No+Image";
 }
 
 function cardTemplate(a) {
